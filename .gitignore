@@ -1,0 +1,62 @@
+# Flutter / Dart / Build
+
+build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Generated files
+
+*.lock
+*.log
+*.tmp
+*.temp
+
+# Android
+
+android/.gradle/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
+
+# iOS
+
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/App.framework
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/ServiceDefinitions.json
+
+# macOS
+
+macos/Pods/
+macos/Flutter/ephemeral/
+
+# Windows
+
+windows/flutter/ephemeral/
+
+# Linux
+
+linux/flutter/ephemeral/
+
+# Web
+
+web/.dart_tool/
+
+# IDEs
+
+.vscode/
+.idea/
+*.iml
+
+# Misc
+
+.DS_Store
+Thumbs.db

@@ -8,7 +8,11 @@ class BottomNavApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return  MaterialApp(
+      title: 'Bottom Navigation',
+      theme: ThemeData(primarySwatch: Colors.green),
+      home: const MainScreen(),
+    );
   }
 }
 
@@ -20,9 +24,38 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  int _selectedIndex = 0;
+
+  static const List<Widget> _screens = <Widget>[
+    HomeScreen(),
+    FavoritesScreen(),
+    ProfileScreen(),
+  ]; 
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Bottom Navigation Demo')),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: 'Favorites',
+          ), 
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ], 
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+      ), 
+    ); 
   }
 }
 
@@ -32,7 +65,11 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Center(
+      child: ElevatedButton(onPressed: (){
+        Navigator.push(context, MaterialPageRoute(builder:(context)=>const DetailsScreen()));
+      }, child: const Text('Go to Details')),
+    );
   }
 }
 
@@ -42,7 +79,12 @@ class DetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title:const Text('Details')),
+      body: Center(child: ElevatedButton(onPressed: ()=>Navigator.pop(context), child: const Text('Details')
+      ),
+      ),
+    );
   }
 }
 
@@ -51,7 +93,7 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const Center(child: Text('your favorite item apears  here'),);
   }
 }
 
@@ -60,6 +102,6 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const Center (child:Text('User profile information.'));
   }
 }
