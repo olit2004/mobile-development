@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:go_routing_demo02/home_screen.dart';
-import 'package:go_routing_demo02/production_detail_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,6 +28,41 @@ class MyApp extends StatelessWidget {
       title: 'go_router Lesson 1',
       routerConfig: _router,
       debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Home")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () => context.go('/product/42?filter=popular'),
+          child: const Text("Go to details"),
+        ),
+      ),
+    );
+  }
+}
+
+class ProductionDetailScreen extends StatelessWidget {
+  final String id;
+  final String filter;
+  const ProductionDetailScreen({
+    super.key,
+    required this.id,
+    required this.filter,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Product $id')),
+      body: Center(child: Text("Showing product $id\nFilter: $filter")),
     );
   }
 }
