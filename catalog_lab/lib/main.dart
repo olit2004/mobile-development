@@ -11,7 +11,7 @@ class CatalogApp extends StatelessWidget {
       title: 'Product Catalog',
       theme: ThemeData(primarySwatch: Colors.orange),
       home: CatalogScreen(),
-    ); 
+    );
   }
 }
 
@@ -32,7 +32,6 @@ class Product {
 class CatalogScreen extends StatelessWidget {
   CatalogScreen({super.key});
 
-  
   final List<Product> products = [
     Product(
       name: 'Coffee Mug',
@@ -79,12 +78,13 @@ class CatalogScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: GridView.builder(
+          itemCount: products.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             childAspectRatio: 0.75,
             crossAxisSpacing: 8,
             mainAxisSpacing: 8,
-          ), 
+          ),
           itemBuilder: (context, index) {
             final product = products[index];
             return Card(
@@ -100,23 +100,23 @@ class CatalogScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Image.network(product.imageUrl, fit: BoxFit.cover),
-                    ), 
+                    ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
                         product.name,
                         style: const TextStyle(fontWeight: FontWeight.bold),
-                      ), 
-                    ), 
+                      ),
+                    ),
                     Text(product.price),
                     const SizedBox(height: 8),
                   ],
                 ),
-              ), 
-            ); 
+              ),
+            );
           },
-        ), 
-      ), 
-    ); 
+        ),
+      ),
+    );
   }
 }
